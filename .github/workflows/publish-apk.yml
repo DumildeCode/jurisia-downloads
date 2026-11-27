@@ -6,19 +6,19 @@ on:
       tag:
         description: Release tag
         required: true
-        default: v1.0.4-build8
+        default: v1.0.5-build9
       url:
         description: APK download URL
         required: true
-        default: https://expo.dev/artifacts/eas/_fj2cXyKIvnyIIkH5pZiSuVptAKcYJM7hx48Fjm0GaI.apk
+        default: https://expo.dev/artifacts/eas/XFLzjrgGdwRpJnVOgrbu4uo1aTD14vZfGqaBOKtzb-s.apk
       version:
         description: App version shown in the update push
         required: true
-        default: 1.0.4
+        default: 1.0.5
       notes:
         description: Update notes sent by push
         required: true
-        default: Melhorias de estabilidade e correções.
+        default: Centro de notificações com sino, badge e avisos de segurança. Dicas e novidades jurídicas por push e atualizações agora silenciosas.
 
 permissions:
   contents: write
