@@ -1,0 +1,34 @@
+name: Publish APK
+
+on:
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: Release tag
+        required: true
+        default: v1.0.4-build8
+      url:
+        description: APK download URL
+        required: true
+        default: https://expo.dev/artifacts/eas/_fj2cXyKIvnyIIkH5pZiSuVptAKcYJM7hx48Fjm0GaI.apk
+
+permissions:
+  contents: write
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Download APK
+        run: curl -L --fail --retry 5 --retry-delay 5 -o jurisia.apk "${{ inputs.url }}"
+      - name: Verify APK
+        run: |
+          ls -lh jurisia.apk
+          size=$(stat -c%s jurisia.apk)
+          test "$size" -gt 100000000
+      - name: Publish release asset
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release view "${{ inputs.tag }}" >/dev/null 2>&1 || gh release create "${{ inputs.tag }}" --title "JurisIA 1.0.4 (build 8) — Android APK com push" --notes "APK Android com FCM V1, push, streaming e fontes."
+          gh release upload "${{ inputs.tag }}" jurisia.apk --clobber
